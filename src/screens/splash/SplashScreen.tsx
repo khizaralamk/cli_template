@@ -1,27 +1,20 @@
-import { StyleSheet, Text, View } from 'react-native'
-import React, { useEffect } from 'react'
+import React from 'react';
+import { Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
-import { Navigation } from '../../types/Type';
 
+import { useSplashNavigation } from '../../hooks/splash/useSplashNavigation';
+import { styles } from '../../styles/splash/splash.styles';
 
 const SplashScreen = () => {
-  const navigation = useNavigation<Navigation>();
-
-  useEffect(()=>{
-    setTimeout(()=>{
-      navigation.navigate('FirstScreenForOnboarding')
-    }, 2000)
-  },[])
-
+  useSplashNavigation();
 
   return (
-    <SafeAreaView>
-      <Text>This is splash screen</Text>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.content}>
+        <Text style={styles.text}>This is splash screen</Text>
+      </View>
     </SafeAreaView>
-  )
-}
+  );
+};
 
-export default SplashScreen
-
-const styles = StyleSheet.create({})
+export default SplashScreen;

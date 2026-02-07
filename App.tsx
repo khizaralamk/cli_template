@@ -1,8 +1,9 @@
 // import { API_URL, API_KEY, APP_NAME } from '@env';
 import StackNavigation from './src/navigation/stack/StackNavigation';
 import React from 'react';
-import { Text, View } from 'react-native';
+import { StatusBar, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+
 
 export default function App() {
 
@@ -13,6 +14,7 @@ export default function App() {
   return (
     <SafeAreaProvider>
       <StackNavigation />
+      <StatusBar hidden={true} />
     </SafeAreaProvider>
   );
 }
